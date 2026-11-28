@@ -1,0 +1,68 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  height: 100vh;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.content {
+  width: 83%;
+  height: 100vh;
+  overflow: auto;
+}
+
+.page-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.LoginPage {
+  background-image: url(./assets/bg1.avif);
+  background-size: 100% 100vh;
+}
+
+/* React-quill-new */
+.ql-editor {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.ql-editor ol li,
+.ql-editor p {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+li,
+table tr td,
+p {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+tr td {
+  border: 1px solid gray;
+  padding: 4px 4px;
+}
+/* /React-quill-new */

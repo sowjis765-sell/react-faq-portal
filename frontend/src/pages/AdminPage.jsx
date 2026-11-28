@@ -51,11 +51,11 @@ const AdminPage = () => {
 			<div className='row'>
 				<div className='col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12 mb-3'>
 					<div className='card shadow border-0 p-4'>
-						<div className='card-title'>
+						<div className='card-title text-primary'>
 							Add New FAQ
 						</div>
 						<div className='pb-3'>
-							<div><label>Techology</label></div>
+							<div><label className="fw-semibold">Techology</label></div>
 							<select className='form-select' value={technologyId} 
 								onChange={(e) => {setTechnologyId(e.target.value);
 									//  alert(e.target.value);
@@ -68,13 +68,13 @@ const AdminPage = () => {
 						</div>
 						
 						<div className='pb-3'>
-							<div><label>Question</label></div>
+							<div><label className="fw-semibold">Question</label></div>
 							<input className='form-control' placeholder='Question' 
 							onChange={(e) => setQuestion(e.target.value)} />
 						</div>
 
 						<div className='pb-3'>
-							<div><label>Answer</label></div>
+							<div><label className="fw-semibold">Answer</label></div>
 							{/* <textarea className='form-control' placeholder='Answer' 
 							onChange={(e) => setAnswer(e.target.value)} /> */}
 							<ReactQuill theme="snow" value={answer} onChange={setAnswer}></ReactQuill>
@@ -90,13 +90,13 @@ const AdminPage = () => {
 					<div className='card shadow border-0 p-4'>
 						<h2>Add New Technology</h2>
 						<div className='pb-3'>
-							<label>Technology Name</label>
+							<label className="fw-semibold">Technology Name</label>
 							<input type="text" placeholder='Technology Name' value={name} className='form-control'
 								onChange={(e) => setName(e.target.value)}
 							/>
 						</div>
 						<div className='pb-3'>
-							<label>Technology Slug</label>
+							<label className="fw-semibold">Technology Slug</label>
 							<input type="text" placeholder='Technology Slug' value={slug} className='form-control'
 								onChange={(e) => setSlug(e.target.value)}
 							/>

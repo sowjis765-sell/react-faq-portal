@@ -13,7 +13,7 @@ const LoginPage = () => {
     const login = async () => {
         try {
             // Try block
-            const response = await API.post("auth/login", {email, password});
+            const response = await API.post("/auth/login", {email, password});
             
             localStorage.setItem("token", response.data.token);
 

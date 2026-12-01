@@ -21,6 +21,8 @@ app.use("/api/faqs", require("./routes/faqRouters"));
 
 app.use("/api/auth", authRoutes);
 
+app.use("/api/users", require("./routes/userRoutes"));
+
 app.listen(process.env.PORT, () => {
     console.log(`Server Running on Port ${process.env.PORT}`);
 });

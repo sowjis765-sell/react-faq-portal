@@ -1,13 +1,14 @@
 // AdminPage.jsx
 import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import API from '../services/api';
+import UserGrid from '../components/UserGrid';
+import APIUser from '../services/userService';
 import ReactQuill from 'react-quill-new';
 import "react-quill-new/dist/quill.snow.css";
 
-
-
 const AdminPage = () => {
+	const [users, setUsers] = useState([]);
 	const [technologies, setTechnologies] = useState([]);
 	const [technologyId, setTechnologyId] = useState("");
 
@@ -16,11 +17,18 @@ const AdminPage = () => {
 
 	const [name, setName] = useState("");
 	const [slug, setSlug] = useState("");
-	
-	useEffect(() => {
-		getTechnologies();
-	},[]);
 
+	const getUsers = async () => {
+		try {
+			const response = await APIUser.get("/users");
+			setUsers(response.data);
+			console.log("Users fetched:", response.data);
+		} catch (error) {
+			alert("Error fetching users");
+			console.error("Error fetching users:", error);
+		}
+	}
+	
 	const getTechnologies = async () => {
 		const response = await API.get("/technologies");
 		setTechnologies(response.data);
@@ -28,6 +36,11 @@ const AdminPage = () => {
 			setTechnologyId(response.data[0]._id);
 		}
 	};
+
+	useEffect(() => {
+		getUsers();
+		getTechnologies();
+	}, []);
 
 	const saveFAQ = async () => {
 		const payload = { technologyId, question, answer };
@@ -106,6 +119,23 @@ const AdminPage = () => {
 						</div>
 					</div>
 				</div>
+			</div>
+
+			<div className='mt-5'>
+				<h2>Existing Technologies</h2>
+				<ul className='list-group'>
+					{technologies.map((tech) => (
+						<li key={tech._id} className='list-group-item d-flex justify-content-between align-items-center'>
+							{tech.name} ({tech.slug})
+							<span className='badge bg-primary rounded-pill'>{tech._id}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<div className='mt-5'>
+				<h2>Users</h2>
+				<UserGrid users={users} getUsers={getUsers} />
 			</div>
 			{/* <input placeholder='Technology Id' onChange={(e) => setTechnologyId(e.target.value)} /> */}
 		</div>
